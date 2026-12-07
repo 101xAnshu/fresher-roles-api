@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle: var(--subtle);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --shadow-ring: 0 0 0 1px rgb(0 0 0 / 0.08);
+  --shadow-control: 0 1px 2px 0 rgb(0 0 0 / 0.06), 0 0 0 1px rgb(0 0 0 / 0.08);
+  --shadow-card:
+    0 1px 2px 0 rgb(0 0 0 / 0.04),
+    0 2px 6px 0 rgb(0 0 0 / 0.025),
+    0 0 0 1px rgb(0 0 0 / 0.065);
+  --shadow-card-hover:
+    0 2px 4px 0 rgb(0 0 0 / 0.05),
+    0 8px 20px -4px rgb(0 0 0 / 0.07),
+    0 0 0 1px rgb(0 0 0 / 0.1);
+  --shadow-focus: 0 0 0 1px oklch(0.182 0 0), 0 0 0 4px rgb(0 0 0 / 0.08);
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+:root {
+  color-scheme: light;
+  --hairline: 1px;
+  --background: oklch(0.99 0 0);
+  --foreground: oklch(0.182 0 0);
+  --card: oklch(1 0 0);
+  --primary: oklch(0.182 0 0);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.972 0 0);
+  --muted: oklch(0.949 0 0);
+  --muted-foreground: oklch(0.545 0 0);
+  --subtle: oklch(0.67 0 0);
+  --border: oklch(0.928 0 0);
+  --success: oklch(0.62 0.16 146);
+}
+
+@media (min-resolution: 2dppx) {
+  :root {
+    --hairline: 0.5px;
+  }
+}
+
+@layer base {
+  html {
+    overscroll-behavior-y: none;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: rgb(18 18 18 / 0.1);
+    color: var(--foreground);
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

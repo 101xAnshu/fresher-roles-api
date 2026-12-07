@@ -98,3 +98,17 @@ def _with_normalized_city(jobs):
 def fresher_feed(jobs):
     fresher_jobs = [job for job in jobs if is_fresher(job)]
     return _with_normalized_city(dedupe(fresher_jobs))
+
+def search(jobs, city=None, role_contains=None, fresher_only=True):
+    """Filter the feed by city and title substring, newest first."""
+    results = fresher_feed(jobs) if fresher_only else _with_normalized_city(dedupe(jobs))
+
+    if city and city.strip():
+        target_city = normalize_city(city)
+        results = [job for job in results if job["city"] == target_city]
+
+    if role_contains and role_contains.strip():
+        query = role_contains.strip().casefold()
+        results = [job for job in results if query in str(job.get("title") or "").casefold()]
+
+    return sorted(results, key=lambda job: job.get("posted_on") or "", reverse=True)
